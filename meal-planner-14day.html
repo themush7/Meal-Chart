@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>14-Day Meal Plan</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0C0A08;
+    --surface: #161210;
+    --surface2: #1E1A15;
+    --surface3: #26211A;
+    --accent: #D4891A;
+    --accent-soft: rgba(212,137,26,0.12);
+    --accent-dim: rgba(212,137,26,0.4);
+    --green: #4CAF76;
+    --yellow: #D4B84A;
+    --red: #C0654A;
+    --blue: #5A9AB5;
+    --purple: #8A5AB0;
+    --brown: #9A7A5A;
+    --text: #EDE8DF;
+    --text2: #9A8F80;
+    --text3: #5A5045;
+    --border: rgba(255,255,255,0.06);
+    --border2: rgba(255,255,255,0.03);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+    padding: 20px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  /* HEADER */
+  .header {
+    padding: 44px 0 36px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 28px;
+    position: relative;
+  }
+
+  .header-eyebrow {
+    font-size: 10px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 14px;
+  }
+
+  .header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(26px, 4vw, 42px);
+    font-weight: 900;
+    line-height: 1.1;
+    margin-bottom: 10px;
+  }
+
+  .header h1 span {
+    color: var(--accent);
+  }
+
+  .header .sub {
+    font-size: 13px;
+    color: var(--text2);
+    font-style: italic;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+  }
+
+  /* MACRO BAR */
+  .macro-bar {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
+    margin-bottom: 28px;
+  }
+
+  .macro-pill {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 12px;
+    text-align: center;
+  }
+
+  .macro-pill .val {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--accent);
+    display: block;
+  }
+
+  .macro-pill .lbl {
+    font-size: 10px;
+    color: var(--text2);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-top: 4px;
+    line-height: 1.3;
+  }
+
+  /* WEEK TABS */
+  .tab-bar {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 18px;
+    align-items: center;
+  }
+
+  .tab {
+    padding: 9px 22px;
+    border-radius: 7px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text2);
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    transition: all 0.2s;
+  }
+
+  .tab.active {
+    background: var(--accent);
+    color: #1a0f00;
+    border-color: var(--accent);
+    font-weight: 600;
+  }
+
+  /* LEGEND */
+  .legend {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+  }
+
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    color: var(--text2);
+  }
+
+  .ldot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* DAY CARDS */
+  .days-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .day-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    transition: border-color 0.25s;
+  }
+
+  .day-card:hover {
+    border-color: var(--accent-dim);
+  }
+
+  .day-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 18px;
+    background: var(--surface2);
+    border-bottom: 1px solid var(--border);
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .day-label {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+  }
+
+  .day-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 15px;
+    font-weight: 700;
+  }
+
+  .day-num {
+    font-size: 10px;
+    color: var(--text3);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  .badges {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  .badge-chicken {
+    background: rgba(76,175,118,0.15);
+    color: var(--green);
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+  }
+
+  .badge-protein {
+    background: var(--accent-soft);
+    color: var(--accent);
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+  }
+
+  .meals-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+
+  .meal-cell {
+    padding: 14px 18px;
+    border-right: 1px solid var(--border);
+    min-height: 90px;
+  }
+
+  .meal-cell:last-child { border-right: none; }
+
+  .meal-type {
+    font-size: 9px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--text3);
+    margin-bottom: 7px;
+  }
+
+  .meal-name {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text);
+    line-height: 1.45;
+    margin-bottom: 8px;
+  }
+
+  .ptag {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 600;
+  }
+
+  .t-chicken { background: rgba(76,175,118,0.15); color: #4CAF76; }
+  .t-egg     { background: rgba(212,184,74,0.15); color: #D4B84A; }
+  .t-paneer  { background: rgba(192,101,74,0.15); color: #C0654A; }
+  .t-tofu    { background: rgba(90,154,181,0.15); color: #5A9AB5; }
+  .t-soya    { background: rgba(138,90,176,0.15); color: #8A5AB0; }
+  .t-dal     { background: rgba(154,122,90,0.15); color: #9A7A5A; }
+  .t-mixed   { background: rgba(212,137,26,0.12); color: #D4891A; }
+
+  .week-panel { display: none; }
+  .week-panel.active { display: block; }
+
+  /* SECTIONS */
+  .section { margin-top: 40px; }
+
+  .section-head {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    color: var(--text);
+  }
+
+  .section-head::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* SUGGESTIONS */
+  .sug-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 12px;
+  }
+
+  .sug-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 16px;
+    transition: border-color 0.2s;
+  }
+
+  .sug-card:hover { border-color: var(--accent-dim); }
+
+  .sug-name {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--accent);
+    margin-bottom: 6px;
+    line-height: 1.3;
+  }
+
+  .sug-why {
+    font-size: 12px;
+    color: var(--text2);
+    line-height: 1.55;
+    font-weight: 300;
+  }
+
+  /* GROCERY */
+  .groc-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 12px;
+  }
+
+  .groc-cat {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 16px;
+  }
+
+  .groc-cat-title {
+    font-size: 10px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .groc-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 6px 0;
+    border-bottom: 1px solid var(--border2);
+    gap: 8px;
+  }
+
+  .groc-row:last-child { border-bottom: none; }
+
+  .groc-item-name { font-size: 12px; color: var(--text); line-height: 1.3; }
+  .groc-qty { font-size: 11px; color: var(--text2); white-space: nowrap; flex-shrink: 0; }
+
+  /* NOTE BOX */
+  .note-box {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    border-radius: 10px;
+    padding: 14px 18px;
+    margin-top: 16px;
+    font-size: 12px;
+    color: var(--text2);
+    line-height: 1.6;
+  }
+
+  .note-box strong { color: var(--text); }
+
+  footer {
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+    font-size: 11px;
+    color: var(--text3);
+    text-align: center;
+    font-style: italic;
+  }
+
+  @media (max-width: 620px) {
+    .meals-grid { grid-template-columns: 1fr; }
+    .meal-cell { border-right: none; border-bottom: 1px solid var(--border); }
+    .meal-cell:last-child { border-bottom: none; }
+    .macro-bar { grid-template-columns: repeat(3, 1fr); }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-eyebrow">Nutrition Protocol · 14-Day Trial Plan</div>
+  <h1>Meal Plan for <span>Sarthak & Brother</span></h1>
+  <div class="sub">2,800–2,900 kcal/day · 130–140g protein target · Indian home cooking · 1-hour cook window</div>
+</div>
+
+<div class="macro-bar">
+  <div class="macro-pill"><span class="val">~2,850</span><span class="lbl">Kcal / Day</span></div>
+  <div class="macro-pill"><span class="val">130–140g</span><span class="lbl">Total Protein</span></div>
+  <div class="macro-pill"><span class="val">40g</span><span class="lbl">From Supps</span></div>
+  <div class="macro-pill"><span class="val">90–100g</span><span class="lbl">From Food</span></div>
+  <div class="macro-pill"><span class="val">Max 3x</span><span class="lbl">Chicken / Week</span></div>
+</div>
+
+<div class="tab-bar">
+  <button class="tab active" onclick="showWeek(1)">Week 1</button>
+  <button class="tab" onclick="showWeek(2)">Week 2</button>
+</div>
+
+<div class="legend">
+  <div class="legend-item"><div class="ldot" style="background:#4CAF76"></div>Chicken</div>
+  <div class="legend-item"><div class="ldot" style="background:#D4B84A"></div>Egg</div>
+  <div class="legend-item"><div class="ldot" style="background:#C0654A"></div>Paneer</div>
+  <div class="legend-item"><div class="ldot" style="background:#5A9AB5"></div>Tofu</div>
+  <div class="legend-item"><div class="ldot" style="background:#8A5AB0"></div>Soya</div>
+  <div class="legend-item"><div class="ldot" style="background:#9A7A5A"></div>Dal / Legumes</div>
+  <div class="legend-item"><div class="ldot" style="background:#D4891A"></div>Mixed</div>
+</div>
+
+<div id="week1" class="week-panel active">
+  <div class="days-stack" id="w1-days"></div>
+</div>
+
+<div id="week2" class="week-panel">
+  <div class="days-stack" id="w2-days"></div>
+</div>
+
+<div class="section">
+  <div class="section-head">5 Ingredient Additions That Unlock the Most Variety</div>
+  <div class="sug-grid" id="sug-container"></div>
+</div>
+
+<div class="section">
+  <div class="section-head">14-Day Grocery List (Stock Once, Cook Freely)</div>
+  <div class="groc-grid" id="groc-container"></div>
+  <div class="note-box">
+    <strong>Ordering tip:</strong> Order proteins (paneer, tofu, chicken) fresh every 4–5 days — don't freeze 14 days of chicken at once. Keep eggs and soya chunks in bulk. Legumes keep indefinitely — cook a big batch of rajma / chole every Sunday and refrigerate for 3 days.
+  </div>
+</div>
+
+<footer>Generated for Sarthak & Brother · 14-Day Trial · Adjust portions if weight changes more than ±1kg over the fortnight</footer>
+
+<script>
+const week1 = [
+  {
+    day: "Monday", num: "Day 01", chicken: true,
+    b: { name: "3-Egg Tomato-Capsicum Omelette", p: "~22g", t: "egg" },
+    l: { name: "🍗 Chicken Gravy + 3 Rotis", p: "~35g", t: "chicken" },
+    d: { name: "Rajma Rice + Vegetable Raita", p: "~20g", t: "dal" }
+  },
+  {
+    day: "Tuesday", num: "Day 02", chicken: false,
+    b: { name: "Paneer Bhurji (150g) + 1 Besan Chilla", p: "~28g", t: "paneer" },
+    l: { name: "Soya Chunk Curry + Rice", p: "~28g", t: "soya" },
+    d: { name: "Palak Dal + 3 Rotis + 2 Poached Eggs", p: "~24g", t: "mixed" }
+  },
+  {
+    day: "Wednesday", num: "Day 03", chicken: true,
+    b: { name: "Besan Chilla x2 (Paneer Stuffed)", p: "~24g", t: "mixed" },
+    l: { name: "🍗 Chicken Pasta (Whole Wheat)", p: "~35g", t: "chicken" },
+    d: { name: "Tofu Stir Fry + Rice", p: "~16g", t: "tofu" }
+  },
+  {
+    day: "Thursday", num: "Day 04", chicken: false,
+    b: { name: "3-Egg Bhurji + 2 Whole Wheat Toasts", p: "~22g", t: "egg" },
+    l: { name: "Paneer Curry + 3 Rotis", p: "~30g", t: "paneer" },
+    d: { name: "Chole + Rice + 2 Boiled Eggs", p: "~26g", t: "mixed" }
+  },
+  {
+    day: "Friday", num: "Day 05", chicken: true,
+    b: { name: "Tofu Scramble (Spinach + Capsicum) + 1 Besan Chilla", p: "~20g", t: "mixed" },
+    l: { name: "Palak Dal + 3 Rotis + 3 Poached Eggs", p: "~28g", t: "mixed" },
+    d: { name: "🍗 Chicken Egg Fried Rice", p: "~40g", t: "chicken" }
+  },
+  {
+    day: "Saturday", num: "Day 06", chicken: false,
+    b: { name: "3-Tomato Omelette (3 Eggs)", p: "~22g", t: "egg" },
+    l: { name: "Soya Keema + 3 Rotis", p: "~28g", t: "soya" },
+    d: { name: "Palak Paneer + Rice", p: "~25g", t: "paneer" }
+  },
+  {
+    day: "Sunday", num: "Day 07", chicken: false,
+    b: { name: "Besan Chilla + 2-Egg Bhurji", p: "~24g", t: "mixed" },
+    l: { name: "Egg Curry (4 Eggs) + Rice", p: "~28g", t: "egg" },
+    d: { name: "Stovetop Paneer Tikka + Curd + 3 Rotis", p: "~30g", t: "paneer" }
+  }
+];
+
+const week2 = [
+  {
+    day: "Monday", num: "Day 08", chicken: true,
+    b: { name: "3-Egg Cheese-Spinach Omelette", p: "~22g", t: "egg" },
+    l: { name: "🍗 Chicken Curry + Rice", p: "~35g", t: "chicken" },
+    d: { name: "Rajma + 3 Rotis + Vegetable Raita", p: "~22g", t: "dal" }
+  },
+  {
+    day: "Tuesday", num: "Day 09", chicken: false,
+    b: { name: "Paneer Bhurji + Besan Chilla", p: "~28g", t: "paneer" },
+    l: { name: "Soya Chunk Cauliflower Pulao + Curd", p: "~28g", t: "soya" },
+    d: { name: "Tofu + Spinach Stir Fry + Rice", p: "~16g", t: "tofu" }
+  },
+  {
+    day: "Wednesday", num: "Day 10", chicken: true,
+    b: { name: "Besan Chilla x2 + 2 Half-Fry Eggs", p: "~24g", t: "mixed" },
+    l: { name: "Chole Rice + 2 Boiled Eggs", p: "~26g", t: "mixed" },
+    d: { name: "🍗 Chicken Gravy + 3 Rotis", p: "~35g", t: "chicken" }
+  },
+  {
+    day: "Thursday", num: "Day 11", chicken: false,
+    b: { name: "3-Egg Bhurji + Whole Wheat Toast", p: "~22g", t: "egg" },
+    l: { name: "Palak Paneer Dal + 3 Rotis", p: "~28g", t: "mixed" },
+    d: { name: "Soya Chunk Curry + Rice", p: "~28g", t: "soya" }
+  },
+  {
+    day: "Friday", num: "Day 12", chicken: true,
+    b: { name: "Tofu Scramble + 1 Besan Chilla", p: "~18g", t: "mixed" },
+    l: { name: "🍗 Chicken Pasta (Whole Wheat)", p: "~35g", t: "chicken" },
+    d: { name: "Paneer Curry + 3 Rotis", p: "~30g", t: "paneer" }
+  },
+  {
+    day: "Saturday", num: "Day 13", chicken: false,
+    b: { name: "3-Tomato Omelette (3 Eggs)", p: "~22g", t: "egg" },
+    l: { name: "Stuffed Paneer Paratha x3 + Curd", p: "~28g", t: "paneer" },
+    d: { name: "Egg Curry (4 Eggs) + Rice", p: "~28g", t: "egg" }
+  },
+  {
+    day: "Sunday", num: "Day 14", chicken: false,
+    b: { name: "Stuffed Besan Chilla (Paneer) x2", p: "~24g", t: "mixed" },
+    l: { name: "Soya Keema Rice", p: "~28g", t: "soya" },
+    d: { name: "Palak Paneer + 3 Rotis + Raita", p: "~28g", t: "paneer" }
+  }
+];
+
+const suggestions = [
+  { name: "Sattu (Roasted Chana Flour)", why: "52g protein/100g. Stir into water with lemon for an instant high-protein drink. Add to besan dough for richer chillas. Zero cook time." },
+  { name: "Moong Dal (to sprout at home)", why: "Soak 250g overnight, sprout 24hrs. Add raw to salads or stir into any sabji as a protein bump — 8–10g per serving, no extra cooking." },
+  { name: "Hung Curd (strain regular curd)", why: "Just strain curd in a cloth for 30 mins. Transforms raita into a marinade, paneer tikka base, or high-protein dip. Unlocks 5+ dishes instantly." },
+  { name: "Peanuts / Peanut Butter", why: "Easy calorie + protein boost. Toss into stir fry, mix into soya keema for texture, or have on toast. 25g protein per 100g, no cooking needed." },
+  { name: "Whole Wheat Bread", why: "Enables bread omelette, toast sides, egg sandwiches. Fills the carb gap on non-roti/rice breakfast days. Keep 2 loaves in rotation always." }
+];
+
+const grocery = [
+  {
+    cat: "Proteins",
+    items: [
+      { n: "Eggs", q: "72 (6 dozen)" },
+      { n: "Chicken Breast", q: "2 kg" },
+      { n: "Paneer", q: "2 kg" },
+      { n: "Tofu (firm)", q: "1.5 kg" },
+      { n: "Soya Chunks (dry)", q: "750g" },
+      { n: "Besan", q: "1.5 kg" }
+    ]
+  },
+  {
+    cat: "Dairy",
+    items: [
+      { n: "Curd", q: "3 kg" },
+      { n: "Lactose-Free Milk", q: "2L" },
+      { n: "Cheese Slices", q: "200g" }
+    ]
+  },
+  {
+    cat: "Vegetables",
+    items: [
+      { n: "Spinach", q: "1 kg" },
+      { n: "Tomatoes", q: "3 kg" },
+      { n: "Onions", q: "3 kg" },
+      { n: "Capsicum", q: "1 kg" },
+      { n: "Cauliflower", q: "2 heads" },
+      { n: "Carrots", q: "1 kg" },
+      { n: "Cucumber", q: "1 kg" },
+      { n: "Potatoes", q: "1.5 kg" },
+      { n: "Beetroot", q: "6 pcs" },
+      { n: "Green Chillies", q: "150g" },
+      { n: "Ginger-Garlic (fresh)", q: "300g" }
+    ]
+  },
+  {
+    cat: "Legumes & Pulses",
+    items: [
+      { n: "Rajma", q: "500g" },
+      { n: "Chole (Kabuli Chana)", q: "500g" },
+      { n: "Toor / Arhar Dal", q: "500g" },
+      { n: "Moong Dal", q: "500g" },
+      { n: "Masoor Dal", q: "250g" }
+    ]
+  },
+  {
+    cat: "Grains & Pantry",
+    items: [
+      { n: "Whole Wheat Atta", q: "3 kg" },
+      { n: "Rice (raw)", q: "3 kg" },
+      { n: "Whole Wheat Pasta", q: "500g" },
+      { n: "Whole Wheat Bread", q: "3 loaves" },
+      { n: "Light Cooking Oil", q: "1L" }
+    ]
+  },
+  {
+    cat: "Spices (Top-Up)",
+    items: [
+      { n: "Cumin / Jeera", q: "as needed" },
+      { n: "Coriander Powder", q: "as needed" },
+      { n: "Turmeric", q: "as needed" },
+      { n: "Garam Masala", q: "as needed" },
+      { n: "Red Chilli Powder", q: "as needed" },
+      { n: "Amchur (Dry Mango)", q: "1 pack" }
+    ]
+  }
+];
+
+function getTotalProtein(day) {
+  const nums = [day.b.p, day.l.p, day.d.p].map(p => parseInt(p.replace(/[^0-9]/g, '')));
+  return nums.reduce((a, b) => a + b, 0);
+}
+
+function renderDays(data, containerId) {
+  const c = document.getElementById(containerId);
+  c.innerHTML = '';
+  data.forEach(day => {
+    const total = getTotalProtein(day);
+    const card = document.createElement('div');
+    card.className = 'day-card';
+    card.innerHTML = `
+      <div class="day-head">
+        <div class="day-label">
+          <div class="day-name">${day.day}</div>
+          <div class="day-num">${day.num}</div>
+        </div>
+        <div class="badges">
+          ${day.chicken ? '<div class="badge-chicken">🍗 Chicken Day</div>' : ''}
+          <div class="badge-protein">~${total}g food protein/person</div>
+        </div>
+      </div>
+      <div class="meals-grid">
+        ${[['breakfast', day.b], ['lunch', day.l], ['dinner', day.d]].map(([label, meal]) => `
+          <div class="meal-cell">
+            <div class="meal-type">${label}</div>
+            <div class="meal-name">${meal.name}</div>
+            <span class="ptag t-${meal.t}">${meal.p} / person</span>
+          </div>
+        `).join('')}
+      </div>
+    `;
+    c.appendChild(card);
+  });
+}
+
+function renderSuggestions() {
+  const c = document.getElementById('sug-container');
+  suggestions.forEach(s => {
+    const card = document.createElement('div');
+    card.className = 'sug-card';
+    card.innerHTML = `<div class="sug-name">${s.name}</div><div class="sug-why">${s.why}</div>`;
+    c.appendChild(card);
+  });
+}
+
+function renderGrocery() {
+  const c = document.getElementById('groc-container');
+  grocery.forEach(cat => {
+    const card = document.createElement('div');
+    card.className = 'groc-cat';
+    card.innerHTML = `
+      <div class="groc-cat-title">${cat.cat}</div>
+      ${cat.items.map(i => `
+        <div class="groc-row">
+          <span class="groc-item-name">${i.n}</span>
+          <span class="groc-qty">${i.q}</span>
+        </div>
+      `).join('')}
+    `;
+    c.appendChild(card);
+  });
+}
+
+function showWeek(n) {
+  document.querySelectorAll('.week-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('week' + n).classList.add('active');
+  document.querySelectorAll('.tab')[n - 1].classList.add('active');
+}
+
+renderDays(week1, 'w1-days');
+renderDays(week2, 'w2-days');
+renderSuggestions();
+renderGrocery();
+</script>
+</body>
+</html>
